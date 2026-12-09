@@ -9,23 +9,23 @@ import org.delcom.ifs25049springbootdietworkouttracker.usecase.DietUseCase;
 import org.delcom.ifs25049springbootdietworkouttracker.usecase.ReportUseCase;
 import org.delcom.ifs25049springbootdietworkouttracker.usecase.UserUseCase;
 import org.delcom.ifs25049springbootdietworkouttracker.usecase.WorkoutUseCase;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.MockedStatic;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.test.context.ActiveProfiles;
-
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.mockStatic;
-
+import org.springframework.test.context.TestPropertySource;
 @SpringBootTest
 @ActiveProfiles("test")
+@TestPropertySource(properties = "app.anthropic-api-key=")
 class AppTest {
 
     @Autowired
