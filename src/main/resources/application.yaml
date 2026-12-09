@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: ifs25049-p5-pbo2026-springboot-diet-workout-tracker
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: never
+  devtools:
+    restart:
+      enabled: true
+      poll-interval: 1s
+      quiet-period: 400ms
+    liveload:
+      enabled: true
+
+server:
+  port: ${APP_PORT:${PORT:8080}}
+  compression:
+    enabled: true
+    min-response-size: 1024
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: DWSESSION
+        http-only: true
+        same-site: lax
+
+app:
+  root-username: ${ROOT_USERNAME:admin}
+  root-password: ${ROOT_PASSWORD:admin}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  secret: ${APP_SECRET:}
+  timezone: ${APP_TIMEZONE:Asia/Jakarta}
+  anthropic-api-key: ${LLM_API_KEY:}
+  anthropic-model: ${LLM_MODEL:deepseek-v4.1-flash:netra}
+
+
+vaadin:
+  launch-browser: false
+  liveReload:
+    enabled: true

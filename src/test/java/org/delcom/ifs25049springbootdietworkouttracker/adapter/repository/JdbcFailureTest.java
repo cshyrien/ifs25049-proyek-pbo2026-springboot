@@ -1,0 +1,124 @@
+package org.delcom.ifs25049springbootdietworkouttracker.adapter.repository;
+
+import org.delcom.ifs25049springbootdietworkouttracker.domain.entity.Role;
+import org.delcom.ifs25049springbootdietworkouttracker.domain.entity.User;
+import org.junit.jupiter.api.Test;
+
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+class JdbcFailureTest {
+
+    @Test
+    void schemaInitializerFailsWhenConnectionBroken() throws Exception {
+        DataSource dataSource = failingDataSource();
+        assertThrows(IllegalStateException.class, () -> SchemaInitializer.initialize(dataSource));
+    }
+
+    @Test
+    void userRepositoryPropagatesSqlFailures() throws Exception {
+        DataSource dataSource = failingDataSource();
+        JdbcUserRepository repository = new JdbcUserRepository(dataSource);
+
+        assertThrows(IllegalStateException.class, repository::findAll);
+        assertThrows(IllegalStateException.class, () -> repository.findById(1));
+        assertThrows(IllegalStateException.class, () -> repository.findByUsername("x"));
+        assertThrows(IllegalStateException.class, () -> repository.saveNew("u", "h", "n", Role.USER));
+        assertThrows(IllegalStateException.class, () -> repository.deleteById(1));
+        assertThrows(IllegalStateException.class, () ->
+                repository.update(new User(1, "u", "h", "n", Role.USER, null)));
+    }
+
+    @Test
+    void userSaveNewFailsWhenNoGeneratedKey() throws Exception {
+        JdbcUserRepository repository = new JdbcUserRepository(dataSourceWithoutGeneratedKey());
+        assertThrows(IllegalStateException.class, () -> repository.saveNew("u", "h", "n", Role.USER));
+    }
+
+    @Test
+    void userFindByIdSwallowsCloseFailures() throws Exception {
+        JdbcUserRepository repository = new JdbcUserRepository(queryWithCloseFailure(false));
+        assertTrue(repository.findById(1).isEmpty());
+    }
+
+    @Test
+    void userFindByUsernameSwallowsCloseFailures() throws Exception {
+        JdbcUserRepository repository = new JdbcUserRepository(queryWithCloseFailure(false));
+        assertTrue(repository.findByUsername("andi").isEmpty());
+    }
+
+    @Test
+    void userFindByIdPropagatesBodyFailureDespiteCloseFailures() throws Exception {
+        JdbcUserRepository repository = new JdbcUserRepository(queryWithCloseFailure(true));
+        assertThrows(IllegalStateException.class, () -> repository.findById(1));
+    }
+
+    @Test
+    void sqlExecutorPropagatesFailures() throws Exception {
+        SqlExecutor executor = new SqlExecutor(failingDataSource());
+        assertThrows(IllegalStateException.class, () -> executor.query("SELECT 1", st -> { }, rs -> 1, "gagal"));
+        assertThrows(IllegalStateException.class, () -> executor.queryOne("SELECT 1", st -> { }, rs -> 1, "gagal"));
+        assertThrows(IllegalStateException.class, () -> executor.update("DELETE", st -> { }, "gagal"));
+        assertThrows(IllegalStateException.class, () -> executor.insert("INSERT", st -> { }, "gagal"));
+    }
+
+    @Test
+    void sqlExecutorInsertFailsWhenNoGeneratedKey() throws Exception {
+        SqlExecutor executor = new SqlExecutor(dataSourceWithoutGeneratedKey());
+        assertThrows(IllegalStateException.class, () -> executor.insert("INSERT", st -> { }, "gagal"));
+    }
+
+    private DataSource failingDataSource() throws SQLException {
+        DataSource dataSource = mock(DataSource.class);
+        when(dataSource.getConnection()).thenThrow(new SQLException("down"));
+        return dataSource;
+    }
+
+    private DataSource dataSourceWithoutGeneratedKey() throws SQLException {
+        DataSource dataSource = mock(DataSource.class);
+        Connection connection = mock(Connection.class);
+        PreparedStatement statement = mock(PreparedStatement.class);
+        ResultSet keys = mock(ResultSet.class);
+        when(dataSource.getConnection()).thenReturn(connection);
+        when(connection.prepareStatement(anyString(), eq(Statement.RETURN_GENERATED_KEYS))).thenReturn(statement);
+        when(statement.executeUpdate()).thenReturn(1);
+        when(statement.getGeneratedKeys()).thenReturn(keys);
+        when(keys.next()).thenReturn(false);
+        return dataSource;
+    }
+
+    /**
+     * Memaksa close() gagal (dan opsional body gagal) agar jalur penanganan close pada
+     * JdbcUserRepository terlihat oleh JaCoCo.
+     */
+    private DataSource queryWithCloseFailure(boolean failBody) throws SQLException {
+        DataSource dataSource = mock(DataSource.class);
+        Connection connection = mock(Connection.class);
+        PreparedStatement statement = mock(PreparedStatement.class);
+        ResultSet rs = mock(ResultSet.class);
+        when(dataSource.getConnection()).thenReturn(connection);
+        when(connection.prepareStatement(anyString())).thenReturn(statement);
+        when(statement.executeQuery()).thenReturn(rs);
+        if (failBody) {
+            when(rs.next()).thenThrow(new SQLException("body"));
+        } else {
+            when(rs.next()).thenReturn(false);
+        }
+        doThrow(new SQLException("rs-close")).when(rs).close();
+        doThrow(new SQLException("ps-close")).when(statement).close();
+        doThrow(new SQLException("conn-close")).when(connection).close();
+        return dataSource;
+    }
+}

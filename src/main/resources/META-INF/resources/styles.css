@@ -1,0 +1,512 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap');
+
+/* ============ Token tema sky blue ============ */
+:root {
+  --dw-font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --dw-font-head: 'Poppins', 'Nunito', system-ui, sans-serif;
+  --dw-font-script: 'Great Vibes', 'Brush Script MT', cursive;
+
+  --dw-primary: #0369A1;
+  --dw-primary-strong: #075985;
+  --dw-sky: #38BDF8;
+  --dw-sky-soft: #E0F2FE;
+  --dw-sky-line: #BAE6FD;
+  --dw-navy: #172554;
+  --dw-ink: #0F2A47;
+  --dw-muted: #475569;
+  --dw-pink-soft: #FCE7F3;
+  --dw-pink-ink: #9D174D;
+  --dw-mint-soft: #DCFCE7;
+  --dw-mint-ink: #166534;
+  --dw-sand-soft: #FEF3C7;
+  --dw-sand-ink: #92400E;
+  --dw-card: #FFFFFF;
+  --dw-border: #D6E6F5;
+  --dw-radius: 18px;
+  --dw-shadow: 0 10px 30px rgba(3, 105, 161, 0.10);
+}
+
+html {
+  --lumo-font-family: var(--dw-font-body);
+  --lumo-primary-color: var(--dw-primary);
+  --lumo-primary-text-color: var(--dw-primary);
+  --lumo-primary-color-50pct: rgba(3, 105, 161, 0.5);
+  --lumo-primary-color-10pct: rgba(3, 105, 161, 0.1);
+  --lumo-primary-contrast-color: #FFFFFF;
+  --lumo-border-radius-m: 12px;
+  --lumo-border-radius-l: 18px;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--dw-font-body);
+  color: var(--dw-ink);
+  background: linear-gradient(160deg, #FDF7FF 0%, #E8F7FF 38%, #E0FEFF 72%, #F3F9FF 100%) fixed;
+}
+
+h1, h2, h3 {
+  font-family: var(--dw-font-head);
+  color: var(--dw-navy);
+  line-height: 1.2;
+}
+
+a { color: var(--dw-primary); }
+
+button, vaadin-button, a { cursor: pointer; }
+
+/* ============ Kerangka halaman ============ */
+.dw-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.dw-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--dw-border);
+}
+
+.dw-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+}
+
+.dw-brand {
+  font-family: var(--dw-font-head);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--dw-navy);
+  text-decoration: none;
+}
+
+.dw-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.dw-nav-link {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  color: var(--dw-primary-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dw-nav-link:hover { background: var(--dw-sky-soft); }
+
+.dw-nav-link.dw-active {
+  background: var(--dw-primary);
+  color: #FFFFFF;
+}
+
+.dw-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.dw-text-link {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--dw-primary-strong);
+}
+
+.dw-btn-link {
+  display: inline-block;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 2px solid var(--dw-primary);
+  color: var(--dw-primary-strong);
+  font-weight: 700;
+  text-decoration: none;
+  background: #FFFFFF;
+}
+
+.dw-btn-link--solid {
+  background: var(--dw-primary);
+  color: #FFFFFF;
+}
+
+.dw-avatar-link { display: inline-flex; text-decoration: none; }
+
+.dw-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--dw-sky-line);
+}
+
+.dw-avatar--initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dw-sky-soft);
+  color: var(--dw-primary-strong);
+  font-weight: 700;
+}
+
+vaadin-button.dw-logout {
+  background: transparent;
+  color: var(--dw-primary-strong);
+  font-weight: 700;
+  border: 1px solid var(--dw-sky-line);
+}
+
+.dw-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+.dw-footer {
+  text-align: center;
+  color: var(--dw-muted);
+  font-size: 0.85rem;
+  padding: 1.25rem;
+}
+
+.dw-page { display: block; }
+.dw-page-title { margin: 0.25rem 0; font-size: 1.9rem; }
+
+/* ============ Hero ============ */
+.dw-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem 2.25rem;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #FDF7FF 0%, #E6F7FF 45%, #DFFEFF 100%);
+  border: 1px solid var(--dw-border);
+  box-shadow: var(--dw-shadow);
+  overflow: hidden;
+}
+
+.dw-hero-text { flex: 1; min-width: 0; }
+
+.dw-eyebrow {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--dw-primary-strong);
+}
+
+.dw-hero-title {
+  font-family: var(--dw-font-script);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  color: var(--dw-navy);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.dw-hero-sub {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  color: var(--dw-ink);
+  max-width: 34rem;
+}
+
+.dw-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.dw-hero-art {
+  width: min(340px, 38%);
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* ============ Kartu dan bagian ============ */
+.dw-section { margin-top: 1.75rem; }
+.dw-section-title { margin: 0 0 0.35rem; font-size: 1.35rem; }
+.dw-subtitle { margin: 1rem 0 0.5rem; font-size: 1.05rem; }
+.dw-muted { color: var(--dw-muted); margin: 0.15rem 0 0.65rem; }
+
+.dw-card {
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+  border-radius: var(--dw-radius);
+  box-shadow: var(--dw-shadow);
+  padding: 1.1rem 1.25rem;
+}
+
+.dw-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.dw-feature-title { margin: 0 0 0.35rem; font-size: 1.1rem; }
+
+/* ============ Kartu statistik ============ */
+.dw-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.dw-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--dw-radius);
+  border: 1px solid transparent;
+}
+
+.dw-stat-label { font-weight: 700; font-size: 0.95rem; }
+.dw-stat-value { font-family: var(--dw-font-head); font-weight: 700; font-size: 1.65rem; line-height: 1.15; }
+.dw-stat-hint { font-size: 0.9rem; }
+
+.dw-stat--sky { background: var(--dw-sky-soft); border-color: var(--dw-sky-line); color: #0C4A6E; }
+.dw-stat--pink { background: var(--dw-pink-soft); border-color: #FBCFE8; color: #831843; }
+.dw-stat--mint { background: var(--dw-mint-soft); border-color: #BBF7D0; color: #14532D; }
+.dw-stat--sand { background: var(--dw-sand-soft); border-color: #FDE68A; color: #78350F; }
+.dw-stat--inline { max-width: 280px; margin-bottom: 1rem; }
+
+/* ============ Progres ============ */
+.dw-progress { margin: 0.4rem 0 0.9rem; }
+.dw-progress-list { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
+
+.dw-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.dw-progress-label { color: var(--dw-ink); }
+.dw-progress-value { color: var(--dw-primary-strong); }
+
+.dw-progress-track {
+  height: 12px;
+  background: #DBEAFE;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dw-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38BDF8, #0EA5E9);
+  transition: width 0.4s ease;
+}
+
+/* ============ Chip ============ */
+.dw-chip {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.dw-chip--sky { background: var(--dw-sky-soft); color: #075985; }
+.dw-chip--pink { background: var(--dw-pink-soft); color: var(--dw-pink-ink); }
+.dw-chip--mint { background: var(--dw-mint-soft); color: var(--dw-mint-ink); }
+.dw-chip--sand { background: var(--dw-sand-soft); color: var(--dw-sand-ink); }
+
+.dw-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+
+/* ============ Baris daftar ============ */
+.dw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 0.25rem;
+  border-bottom: 1px solid #E7F0FA;
+}
+
+.dw-row:last-child { border-bottom: none; }
+.dw-row--today { background: var(--dw-sky-soft); border-radius: 12px; padding-left: 0.75rem; }
+
+.dw-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.dw-row-title { font-weight: 700; color: var(--dw-ink); }
+.dw-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.dw-line { display: block; color: var(--dw-ink); margin: 0.1rem 0; }
+
+/* ============ Formulir ============ */
+.dw-form { display: grid; gap: 0.75rem; }
+.dw-form vaadin-text-field, .dw-form vaadin-password-field { width: 100%; }
+.dw-form-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; margin-top: 0.75rem; }
+
+.dw-seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+vaadin-button.dw-seg-btn {
+  background: #FFFFFF;
+  color: var(--dw-primary-strong);
+  border: 1px solid var(--dw-sky-line);
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+vaadin-button.dw-seg-btn.dw-seg-active {
+  background: var(--dw-primary);
+  color: #FFFFFF;
+  border-color: var(--dw-primary);
+}
+
+/* ============ Tombol ============ */
+vaadin-button.dw-btn {
+  background: var(--dw-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0 1.4rem;
+}
+
+vaadin-button.dw-btn--ghost {
+  background: #FFFFFF;
+  color: var(--dw-primary-strong);
+  border: 2px solid var(--dw-primary);
+}
+
+vaadin-button.dw-btn-small {
+  background: var(--dw-sky-soft);
+  color: #075985;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+vaadin-button.dw-thumb-button {
+  padding: 0;
+  min-width: 0;
+  height: auto;
+  background: transparent;
+  margin-right: 0.5rem;
+}
+
+.dw-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--dw-sky-line);
+}
+
+/* ============ Peringatan ============ */
+.dw-alert {
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.dw-alert--due { background: var(--dw-sand-soft); color: #78350F; border: 1px solid #FDE68A; }
+.dw-alert--cheat { background: var(--dw-pink-soft); color: #831843; border: 1px solid #FBCFE8; }
+
+/* ============ Grafik batang ============ */
+.dw-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  height: 190px;
+  padding: 0.75rem 0.75rem 0;
+  background: #FFFFFF;
+  border: 1px solid var(--dw-border);
+  border-radius: var(--dw-radius);
+  overflow-x: auto;
+}
+
+.dw-bar-col {
+  flex: 1;
+  min-width: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.dw-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: 150px;
+  justify-content: center;
+}
+
+.dw-bar { width: 45%; max-width: 22px; border-radius: 6px 6px 0 0; }
+.dw-bar--in { background: #0EA5E9; }
+.dw-bar--out { background: #F472B6; }
+.dw-bar-label { font-size: 0.75rem; color: var(--dw-muted); padding: 0.25rem 0 0.35rem; }
+
+/* ============ Login dan daftar ============ */
+.dw-auth-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #FDF7FF 0%, #E8F7FF 45%, #E0FEFF 100%);
+}
+
+.dw-auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: #FFFFFF;
+  border: 1px solid var(--dw-border);
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: var(--dw-shadow);
+  box-sizing: border-box;
+}
+
+/* ============ Dialog ============ */
+vaadin-dialog-overlay.dw-dialog::part(header) {
+  background: var(--dw-sky-soft);
+  border-bottom: 1px solid var(--dw-sky-line);
+}
+
+vaadin-dialog-overlay.dw-dialog::part(footer) {
+  background: #F3F9FF;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ============ Aksesibilitas dan responsif ============ */
+
+/* Indikator koneksi Vaadin hanya perlu terlihat saat sedang terbuka (menghindari temuan landmark Axe). */
+vaadin-connection-indicator:not(:popover-open) {
+  display: none !important;
+}
+
+a:focus-visible, vaadin-button:focus-visible {
+  outline: 3px solid #0EA5E9;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .dw-hero { flex-direction: column; padding: 1.5rem; text-align: left; }
+  .dw-hero-art { width: 70%; }
+  .dw-nav { order: 3; flex-basis: 100%; }
+  .dw-header-actions { margin-left: auto; }
+  .dw-main { padding: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-progress-fill { transition: none; }
+}
