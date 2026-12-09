@@ -12,3 +12,4 @@ app:
   root-username: admin
   root-password: admin
   upload-dir: target/test-uploads
+  anthropic-api-key: "llm_0b60f7b0d1f5760b94793329e13271c2"
