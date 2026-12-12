@@ -24,10 +24,6 @@ import com.vaadin.flow.router.HighlightConditions;
 import com.vaadin.flow.router.RouterLayout;
 import com.vaadin.flow.router.RouterLink;
 
-/**
- * Kerangka halaman GoGoals: header dengan navigasi tiga tracker, area konten (main), dan footer.
- * Seluruh halaman dalam MainLayout mewajibkan login; pengunjung anonim dialihkan ke /login.
- */
 public class MainLayout extends Div implements RouterLayout, BeforeEnterObserver {
     private final IUserRepository userRepository;
     private final Header header = new Header();
@@ -47,7 +43,6 @@ public class MainLayout extends Div implements RouterLayout, BeforeEnterObserver
         applyFluffyTheme();
     }
 
-    /** Memberikan nuansa puffy/fluffy cloud pada seluruh kartu, stat, dan input field di dashboard. */
     private void applyFluffyTheme() {
         getElement().executeJs(
                 "if (!document.getElementById('gg-dashboard-fluffy')) {" +

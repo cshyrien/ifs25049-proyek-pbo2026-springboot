@@ -56,7 +56,7 @@ public class RegisterView extends VerticalLayout {
 
         Span badge = new Span("GoGoals ✨");
         badge.getStyle()
-                .set("background", "linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%)")
+                .set("background", "linear-gradient(135deg, #0369A1 0%, #0284C7 100%)")
                 .set("color", "#FFFFFF")
                 .set("font-weight", "800")
                 .set("font-size", "0.92rem")
@@ -127,7 +127,7 @@ public class RegisterView extends VerticalLayout {
                 .set("font-weight", "800")
                 .set("padding", "0.82rem 1.2rem")
                 .set("border", "2px solid rgba(255,255,255,0.85)")
-                .set("background", "linear-gradient(135deg, #0284C7 0%, #38BDF8 100%)")
+                .set("background", "linear-gradient(135deg, #0369A1 0%, #0284C7 100%)")
                 .set("box-shadow", "0 12px 24px rgba(2, 132, 199, 0.30)");
 
         fullName.addKeyUpListener(Key.ENTER, event -> submit.run());
@@ -138,10 +138,10 @@ public class RegisterView extends VerticalLayout {
         title.getStyle().set("margin", "0").set("font-size", "1.55rem").set("font-weight", "800").set("color", "#0F172A");
 
         Paragraph subtitle = new Paragraph("Mulai perjalanan sehat, workout, dan clean eating kamu hari ini.");
-        subtitle.getStyle().set("margin", "0.15rem 0 0.45rem 0").set("color", "#475569").set("font-size", "0.9rem");
+        subtitle.getStyle().set("margin", "0.15rem 0 0.45rem 0").set("color", "#334155").set("font-size", "0.9rem");
 
         RouterLink loginLink = new RouterLink("Sudah punya akun? Masuk di sini ✨", LoginView.class);
-        loginLink.getStyle().set("align-self", "center").set("margin-top", "0.5rem").set("font-size", "0.89rem").set("font-weight", "700").set("color", "#0284C7");
+        loginLink.getStyle().set("align-self", "center").set("margin-top", "0.5rem").set("font-size", "0.89rem").set("font-weight", "700").set("color", "#0C4A6E");
 
         VerticalLayout form = new VerticalLayout(topHeader, title, subtitle, fullName, username, password, loadingBar, registerButton, loginLink);
         form.setPadding(false);
@@ -158,7 +158,7 @@ public class RegisterView extends VerticalLayout {
                 .set("max-width", "445px")
                 .set("padding", "2.1rem")
                 .set("border-radius", "36px")
-                .set("background", "rgba(255, 255, 255, 0.92)")
+                .set("background", "rgba(255, 255, 255, 0.95)")
                 .set("backdrop-filter", "blur(18px)")
                 .set("border", "3px solid #FFFFFF")
                 .set("box-shadow", "0 24px 55px rgba(14, 116, 144, 0.16)");

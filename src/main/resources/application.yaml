@@ -1,6 +1,6 @@
 spring:
   application:
-    name: ifs25049-p5-pbo2026-springboot-diet-workout-tracker
+    name: ifs25049-proyek-pbo2026-springboot-dietworkouttracker
   datasource:
     url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
     username: ${DB_USERNAME}
@@ -9,13 +9,19 @@ spring:
   sql:
     init:
       mode: never
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 365d
+          cache-public: true
   devtools:
     restart:
-      enabled: true
+      enabled: ${SPRING_DEVTOOLS_RESTART:false}
       poll-interval: 1s
       quiet-period: 400ms
     liveload:
-      enabled: true
+      enabled: ${SPRING_DEVTOOLS_LIVELOAD:false}
 
 server:
   port: ${APP_PORT:${PORT:8080}}
@@ -39,8 +45,7 @@ app:
   anthropic-api-key: ${LLM_API_KEY:}
   anthropic-model: ${LLM_MODEL:deepseek-v4.1-flash:netra}
 
-
 vaadin:
   launch-browser: false
   liveReload:
-    enabled: true
+    enabled: ${VAADIN_LIVE_RELOAD:false}

@@ -9,9 +9,9 @@
         <relativePath/>
     </parent>
     <groupId>org.delcom</groupId>
-    <artifactId>ifs25049-p5-pbo2026-springboot-diet-workout-tracker</artifactId>
+    <artifactId>ifs25049-proyek-pbo2026-springboot-dietworkouttracker</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ifs25049-p5-pbo2026-springboot-diet-workout-tracker</name>
+    <name>ifs25049-proyek-pbo2026-springboot-dietworkouttracker</name>
     <description>Diet and Workout Tracker (Spring Boot, Vaadin, JDBC PostgreSQL)</description>
     <url/>
     <licenses>

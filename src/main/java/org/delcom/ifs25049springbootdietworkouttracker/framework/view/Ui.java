@@ -1,4 +1,5 @@
 package org.delcom.ifs25049springbootdietworkouttracker.framework.view;
+
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
