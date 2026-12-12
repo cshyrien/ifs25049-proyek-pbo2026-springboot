@@ -214,7 +214,7 @@ public class LoginView extends VerticalLayout {
 
     private Div createInteractiveSkyScene() {
         String sceneHtml =
-                "<div id='gg-sky-scene' style='position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;'>" +
+                "<div id='gg-sky-scene' style='position:relative;width:100%;height:100%;pointer-events:none;overflow:hidden;'>" +
 
                 "<div class='gg-sky-actor gg-actor-left' onclick=\"this.classList.toggle('gg-tip-open')\" " +
                 "title='Klik untuk tips workout!' " +
@@ -301,6 +301,8 @@ public class LoginView extends VerticalLayout {
                 "</div>";
 
         Div scene = new Div(new Html(sceneHtml));
+        scene.getElement().setAttribute("role", "complementary");
+        scene.getElement().setAttribute("aria-label", "Ilustrasi tips workout dan clean eating");
         scene.getStyle()
                 .set("position", "absolute")
                 .set("inset", "0")

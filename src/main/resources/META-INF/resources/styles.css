@@ -1,10 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap');
-
 /* ============ Token tema sky blue ============ */
 :root {
-  --dw-font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --dw-font-head: 'Poppins', 'Nunito', system-ui, sans-serif;
-  --dw-font-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --dw-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --dw-font-head: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --dw-font-script: 'Brush Script MT', 'Segoe Script', cursive, sans-serif;
 
   --dw-primary: #0369A1;
   --dw-primary-strong: #075985;
@@ -489,7 +487,6 @@ vaadin-dialog-overlay.dw-dialog::part(footer) {
 
 /* ============ Aksesibilitas dan responsif ============ */
 
-/* Indikator koneksi Vaadin hanya perlu terlihat saat sedang terbuka (menghindari temuan landmark Axe). */
 vaadin-connection-indicator:not(:popover-open) {
   display: none !important;
 }
