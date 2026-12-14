@@ -139,12 +139,22 @@ public class MainLayout extends Div implements RouterLayout, BeforeEnterObserver
         profile.setRoute(ProfileView.class);
         profile.addClassName("dw-avatar-link");
         profile.getElement().setAttribute("aria-label", "Profil " + user.getFullName());
+
+        String initial = user.getFullName() == null || user.getFullName().isBlank()
+                ? "?"
+                : user.getFullName().substring(0, 1).toUpperCase();
+
         if (user.getPhotoPath() != null && !user.getPhotoPath().isBlank()) {
             Image photo = new Image("/uploads/" + user.getPhotoPath(), "");
             photo.addClassName("dw-avatar");
+            photo.getElement().addEventListener("error", event -> {
+                profile.removeAll();
+                Span fallbackAvatar = new Span(initial);
+                fallbackAvatar.addClassNames("dw-avatar", "dw-avatar--initial");
+                profile.add(fallbackAvatar);
+            });
             profile.add(photo);
         } else {
-            String initial = user.getFullName().isBlank() ? "?" : user.getFullName().substring(0, 1).toUpperCase();
             Span avatar = new Span(initial);
             avatar.addClassNames("dw-avatar", "dw-avatar--initial");
             profile.add(avatar);

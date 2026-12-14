@@ -1,5 +1,16 @@
 package org.delcom.ifs25049springbootdietworkouttracker.framework.view;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicReference;
+
+import org.delcom.ifs25049springbootdietworkouttracker.adapter.storage.FileStorage;
+import org.delcom.ifs25049springbootdietworkouttracker.domain.entity.User;
+import org.delcom.ifs25049springbootdietworkouttracker.domain.exception.EntityNotFoundException;
+import org.delcom.ifs25049springbootdietworkouttracker.domain.exception.ValidationException;
+import org.delcom.ifs25049springbootdietworkouttracker.framework.auth.AuthSession;
+import org.delcom.ifs25049springbootdietworkouttracker.usecase.UserUseCase;
+
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -20,16 +31,6 @@ import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.streams.UploadHandler;
-import org.delcom.ifs25049springbootdietworkouttracker.adapter.storage.FileStorage;
-import org.delcom.ifs25049springbootdietworkouttracker.domain.entity.User;
-import org.delcom.ifs25049springbootdietworkouttracker.domain.exception.EntityNotFoundException;
-import org.delcom.ifs25049springbootdietworkouttracker.domain.exception.ValidationException;
-import org.delcom.ifs25049springbootdietworkouttracker.framework.auth.AuthSession;
-import org.delcom.ifs25049springbootdietworkouttracker.usecase.UserUseCase;
-
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.concurrent.atomic.AtomicReference;
 
 @Route(value = "profile", layout = MainLayout.class)
 @PageTitle("Profil")
@@ -185,6 +186,11 @@ public class ProfileView extends VerticalLayout {
         photoPreview.getElement().setAttribute("title", "Klik untuk memperbesar");
         photoPreview.addClickListener(
                 event -> ImagePreviewDialog.open(photoPreview.getSrc(), photoPreview.getAlt().orElse("Foto profil")));
+        photoPreview.getElement().addEventListener("error", event -> {
+            photoFrame.removeAll();
+            photoFrame.add(photoInitial);
+            photoPlaceholder.setVisible(true);
+        });
 
         photoInitial.getStyle()
                 .set("width", "120px")
