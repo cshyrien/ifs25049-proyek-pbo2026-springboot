@@ -1,16 +1,19 @@
 package org.delcom.ifs25049springbootdietworkouttracker.framework.auth;
 
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
+
+import org.delcom.ifs25049springbootdietworkouttracker.adapter.security.CookieSigner;
+import org.delcom.ifs25049springbootdietworkouttracker.domain.entity.User;
+import org.delcom.ifs25049springbootdietworkouttracker.domain.repository.IUserRepository;
+
 import com.vaadin.flow.server.VaadinRequest;
 import com.vaadin.flow.server.VaadinResponse;
 import com.vaadin.flow.server.VaadinService;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.server.WrappedSession;
-import jakarta.servlet.http.Cookie;
-import org.delcom.ifs25049springbootdietworkouttracker.adapter.security.CookieSigner;
-import org.delcom.ifs25049springbootdietworkouttracker.domain.entity.User;
-import org.delcom.ifs25049springbootdietworkouttracker.domain.repository.IUserRepository;
 
-import java.util.Optional;
+import jakarta.servlet.http.Cookie;
 
 /**
  * Menyimpan sesi login di VaadinSession, HTTP session, dan cookie
@@ -23,14 +26,14 @@ public final class AuthSession {
     private static final String COOKIE_NAME = "dw_session";
     private static final int COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 
-    private static volatile CookieSigner signer;
+    private static final AtomicReference<CookieSigner> SIGNER = new AtomicReference<>();
 
     private AuthSession() {
     }
 
     /** Dipanggil saat aplikasi mulai agar cookie sesi bisa ditandatangani dan diverifikasi. */
     public static void configure(CookieSigner cookieSigner) {
-        signer = cookieSigner;
+        SIGNER.set(cookieSigner);
     }
 
     public static void login(User user) {
@@ -151,10 +154,11 @@ public final class AuthSession {
         if (response == null) {
             return;
         }
-        if (signer == null) {
+        CookieSigner currentSigner = SIGNER.get();
+        if (currentSigner == null) {
             return;
         }
-        Cookie cookie = new Cookie(COOKIE_NAME, signer.sign(userId));
+        Cookie cookie = new Cookie(COOKIE_NAME, currentSigner.sign(userId));
         cookie.setPath("/");
         cookie.setHttpOnly(true);
         cookie.setAttribute("SameSite", "Lax");
@@ -183,9 +187,10 @@ public final class AuthSession {
         if (cookies == null) {
             return null;
         }
+        CookieSigner currentSigner = SIGNER.get();
         for (Cookie cookie : cookies) {
             if (COOKIE_NAME.equals(cookie.getName())) {
-                return signer == null ? null : signer.verify(cookie.getValue());
+                return currentSigner == null ? null : currentSigner.verify(cookie.getValue());
             }
         }
         return null;
