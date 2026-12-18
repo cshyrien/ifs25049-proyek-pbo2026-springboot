@@ -24,7 +24,14 @@ import com.vaadin.flow.router.HighlightConditions;
 import com.vaadin.flow.router.RouterLayout;
 import com.vaadin.flow.router.RouterLink;
 
+/**
+ * Kerangka halaman GoGoals: header dengan navigasi tiga tracker, area konten (main), dan footer.
+ * Seluruh halaman dalam MainLayout mewajibkan login; pengunjung anonim dialihkan ke /login.
+ */
 public class MainLayout extends Div implements RouterLayout, BeforeEnterObserver {
+    private static final String AVATAR_CLASS = "dw-avatar";
+    private static final String AVATAR_INITIAL_CLASS = "dw-avatar--initial";
+
     private final IUserRepository userRepository;
     private final Header header = new Header();
     private final Main main = new Main();
@@ -43,6 +50,7 @@ public class MainLayout extends Div implements RouterLayout, BeforeEnterObserver
         applyFluffyTheme();
     }
 
+    /** Memberikan nuansa puffy/fluffy cloud pada seluruh kartu, stat, dan input field di dashboard. */
     private void applyFluffyTheme() {
         getElement().executeJs(
                 "if (!document.getElementById('gg-dashboard-fluffy')) {" +
@@ -68,11 +76,23 @@ public class MainLayout extends Div implements RouterLayout, BeforeEnterObserver
                 "    .dw-stat:hover {" +
                 "      transform: translateY(-3px);" +
                 "    }" +
-                "    a, a:hover, a:focus, .dw-btn, .dw-btn:hover, .dw-nav-link, .dw-nav-link:hover, .dw-nav-link:focus, .dw-brand, .dw-brand:hover, .dw-text-link, .dw-text-link:hover {" +
+                "    a, a:hover, a:focus, .dw-btn, .dw-btn:hover, .dw-nav-link, .dw-nav-link:hover, .dw-brand, .dw-brand:hover, .dw-text-link, .dw-text-link:hover {" +
                 "      text-decoration: none !important;" +
                 "    }" +
                 "    .dw-btn, .dw-btn-small, .dw-chip {" +
                 "      border-radius: 999px !important;" +
+                "    }" +
+                "    .dw-btn {" +
+                "      background-color: #0369A1 !important;" +
+                "      color: #FFFFFF !important;" +
+                "    }" +
+                "    .dw-btn--ghost {" +
+                "      background-color: #E0F2FE !important;" +
+                "      color: #0369A1 !important;" +
+                "    }" +
+                "    .dw-chip {" +
+                "      color: #0F172A !important;" +
+                "      font-weight: 600 !important;" +
                 "    }" +
                 "    vaadin-text-field::part(input-field), vaadin-combo-box::part(input-field) {" +
                 "      border-radius: 16px !important;" +
@@ -139,24 +159,20 @@ public class MainLayout extends Div implements RouterLayout, BeforeEnterObserver
         profile.setRoute(ProfileView.class);
         profile.addClassName("dw-avatar-link");
         profile.getElement().setAttribute("aria-label", "Profil " + user.getFullName());
-
-        String initial = user.getFullName() == null || user.getFullName().isBlank()
-                ? "?"
-                : user.getFullName().substring(0, 1).toUpperCase();
-
+        String initial = user.getFullName().isBlank() ? "?" : user.getFullName().substring(0, 1).toUpperCase();
         if (user.getPhotoPath() != null && !user.getPhotoPath().isBlank()) {
             Image photo = new Image("/uploads/" + user.getPhotoPath(), "");
-            photo.addClassName("dw-avatar");
+            photo.addClassName(AVATAR_CLASS);
             photo.getElement().addEventListener("error", event -> {
                 profile.removeAll();
                 Span fallbackAvatar = new Span(initial);
-                fallbackAvatar.addClassNames("dw-avatar", "dw-avatar--initial");
+                fallbackAvatar.addClassNames(AVATAR_CLASS, AVATAR_INITIAL_CLASS);
                 profile.add(fallbackAvatar);
             });
             profile.add(photo);
         } else {
             Span avatar = new Span(initial);
-            avatar.addClassNames("dw-avatar", "dw-avatar--initial");
+            avatar.addClassNames(AVATAR_CLASS, AVATAR_INITIAL_CLASS);
             profile.add(avatar);
         }
         area.add(profile);
